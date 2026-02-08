@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../db.php'; require_once __DIR__.'/../auth.php'; require_login(); header('Content-Type: application/json; charset=utf-8'); echo json_encode(pdo()->query('SELECT id,name,type,category_order,group_size,final_method,dance_style_id,stage_type,next_category_id,advance_quota FROM categories ORDER BY category_order ASC, id ASC')->fetchAll());

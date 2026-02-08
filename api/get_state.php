@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../auth.php'; require_once __DIR__.'/../helpers.php'; require_login(); header('Content-Type: application/json; charset=utf-8'); echo json_encode(get_state());

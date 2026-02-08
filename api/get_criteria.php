@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../db.php'; require_once __DIR__.'/../auth.php'; require_login(); header('Content-Type: application/json; charset=utf-8'); $cat=(int)($_GET['category_id']??0); $st=pdo()->prepare('SELECT id,name,weight FROM criteria WHERE category_id=? ORDER BY id'); $st->execute([$cat]); echo json_encode($st->fetchAll());

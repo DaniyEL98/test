@@ -1,0 +1,2 @@
+
+<?php require_once __DIR__.'/../db.php'; require_once __DIR__.'/../auth.php'; require_once __DIR__.'/../helpers.php'; require_login(); header('Content-Type: application/json; charset=utf-8'); $in=json_decode(file_get_contents('php://input'),true)??$_POST; $cat=(int)($in['category_id']??0); $ids=$in['competitor_ids']??[]; if($cat<=0||!is_array($ids)||!$ids){ http_response_code(400); echo json_encode(['error'=>'param']); exit; } set_state($cat,null,json_encode(array_map('intval',$ids))); echo json_encode(['ok'=>true]);
